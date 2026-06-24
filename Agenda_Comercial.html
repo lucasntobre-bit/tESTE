@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Comercial</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{background:#f3f5f7;padding:20px}
+.header{background:linear-gradient(135deg,#e61e2a,#b5121b);color:#fff;padding:25px;border-radius:24px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.search{width:100%;padding:14px;border:none;border-radius:16px;margin:20px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.badge{display:inline-block;background:#e61e2a;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:bold}
+.setor{color:#777;margin-top:8px}
+.nome{font-size:19px;font-weight:700;margin-top:10px}
+.cargo{color:#666;margin-top:4px}
+.tel{font-size:22px;font-weight:700;margin-top:14px}
+.btns{display:flex;gap:10px;margin-top:14px}
+button,a{flex:1;text-align:center;padding:12px;border:none;border-radius:12px;text-decoration:none;color:#fff;font-weight:700;cursor:pointer}
+.copy{background:#0d6efd}
+.wa{background:#25d366}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>📞 Agenda Comercial</h1>
+<p>Total de contatos: 52</p>
+</div>
+<input class="search" id="busca" placeholder="Pesquisar nome, setor, zona ou cargo...">
+<div class="grid" id="grid"></div>
+<script>
+const contatos = [{'zona': 'GT1', 'setor': 'GT1', 'nome': 'PAULO', 'cargo': 'COORDENADOR ', 'telefone': '12992252242'}, {'zona': 'EBB', 'setor': 'HSJ003', 'nome': 'FLAVIA APARECIDA DA SILVA', 'cargo': 'DESENVOLVEDOR', 'telefone': '12991000983'}, {'zona': 'EBB', 'setor': 'HSM002', 'nome': 'CLEONICE MATEUS DA SILVA', 'cargo': 'DESENVOLVEDOR', 'telefone': '24993153487'}, {'zona': 'GT1', 'setor': 'PRE001', 'nome': 'LUIS EDUARDO DA SILVA JUSTINO', 'cargo': 'VENDEDOR', 'telefone': '12991983945'}, {'zona': 'GT1', 'setor': 'PRE002', 'nome': 'GEOVANI CHAGAS MEIRELES DA FONSECA ', 'cargo': 'VENDEDOR', 'telefone': '24992442842'}, {'zona': 'GT1', 'setor': 'PRE003', 'nome': 'CINTIA ALVARES LUZIA', 'cargo': 'VENDEDOR', 'telefone': '24993055818'}, {'zona': 'GT1', 'setor': 'PRE004', 'nome': 'FERNANDO FELIPE FRANÇA DE QUEIROZ', 'cargo': 'VENDEDOR', 'telefone': '12991729527'}, {'zona': 'GT1', 'setor': 'PRE005', 'nome': 'Thales Henrique Coutinho de Araujo', 'cargo': 'VENDEDOR', 'telefone': '12991494649'}, {'zona': 'GT1', 'setor': 'PRE006', 'nome': 'Rodolfo Henrique Da Silva', 'cargo': 'VENDEDOR', 'telefone': '12991984392'}, {'zona': 'GT1', 'setor': 'PRE007', 'nome': 'PATRICK PEDRO SIQUEIRA SANTOS ', 'cargo': 'VENDEDOR', 'telefone': '12992001661'}, {'zona': 'GT2', 'setor': 'PRE008', 'nome': 'Fábio Henrique De Castro', 'cargo': 'VENDEDOR', 'telefone': '12991984392'}, {'zona': 'GT2', 'setor': 'GT2', 'nome': 'MÁRCIO', 'cargo': 'COORDENADOR ', 'telefone': '24992521617'}, {'zona': 'GT2', 'setor': 'PRE009', 'nome': 'Fernando Marcos Bonifácio', 'cargo': 'VENDEDOR', 'telefone': '12991984867'}, {'zona': 'GT2', 'setor': 'PRE010', 'nome': 'Diana Carla Da Silva', 'cargo': 'VENDEDOR', 'telefone': '24993147022'}, {'zona': 'GT2', 'setor': 'PRE011', 'nome': 'Wesley Da Cruz Natividade', 'cargo': 'VENDEDOR', 'telefone': '24993169078'}, {'zona': 'GT2', 'setor': 'PRE012', 'nome': 'Aldineide Lins De Araujo Scatolino', 'cargo': 'VENDEDOR', 'telefone': '24993179924'}, {'zona': 'GT2', 'setor': 'PRE013', 'nome': 'José Roberto Alvarelli', 'cargo': 'VENDEDOR', 'telefone': '12991976590'}, {'zona': 'PO1', 'setor': 'PO1', 'nome': 'THALITA', 'cargo': 'COORDENADOR ', 'telefone': '24992586050'}, {'zona': 'PO1', 'setor': 'PRE014', 'nome': 'Windson Arbex De Oliveira Graciano', 'cargo': 'VENDEDOR', 'telefone': '24992695237'}, {'zona': 'PO1', 'setor': 'PRE015', 'nome': 'Lucas De Carvalho Sampaio', 'cargo': 'VENDEDOR', 'telefone': '24993136150'}, {'zona': 'PO1', 'setor': 'PRE016', 'nome': 'Vania Moura Da Silva', 'cargo': 'VENDEDOR', 'telefone': '24993039955'}, {'zona': 'PO1', 'setor': 'PRE017', 'nome': 'Delio Da Rocha Lima', 'cargo': 'VENDEDOR', 'telefone': '24993201738'}, {'zona': 'PO1', 'setor': 'PRE018', 'nome': 'Reinaldo Antonio De Assis', 'cargo': 'VENDEDOR', 'telefone': '24992380159'}, {'zona': 'PO1', 'setor': 'PRE019', 'nome': 'Matheus Tressoldi', 'cargo': 'VENDEDOR', 'telefone': '24993154397'}, {'zona': 'PO2', 'setor': 'PO2', 'nome': 'LUAN', 'cargo': 'COORDENADOR ', 'telefone': '24992662510'}, {'zona': 'PO2', 'setor': 'PRE020', 'nome': 'Luiz Claudio Da Silva Maia', 'cargo': 'VENDEDOR', 'telefone': '24992660258'}, {'zona': 'PO2', 'setor': 'PRE021', 'nome': 'Darlan Carlos Costa Dos Santos', 'cargo': 'VENDEDOR', 'telefone': '24992264567'}, {'zona': 'PO2', 'setor': 'PRE022', 'nome': 'Laerte Lourenço Pinheiro', 'cargo': 'VENDEDOR', 'telefone': '24992810442'}, {'zona': 'PO2', 'setor': 'PRE023', 'nome': 'Davidson Teles Reis', 'cargo': 'VENDEDOR', 'telefone': '24992178382'}, {'zona': 'PO2', 'setor': 'PRE024', 'nome': 'Ana Clara Garcia', 'cargo': 'VENDEDOR', 'telefone': '24993207505'}, {'zona': 'PO2', 'setor': 'PRE025', 'nome': 'Carlos Henrique', 'cargo': 'VENDEDOR', 'telefone': '24993056115'}, {'zona': 'PO2', 'setor': 'PRE026', 'nome': 'Fernando Antonio Marques De Souza', 'cargo': 'VENDEDOR', 'telefone': '24992170542'}, {'zona': 'PO2', 'setor': 'PRE027', 'nome': 'Luian Borges Porceno', 'cargo': 'VENDEDOR', 'telefone': '24993054214'}, {'zona': 'PO3', 'setor': 'PO3', 'nome': 'JANILDO', 'cargo': 'COORDENADOR ', 'telefone': '24992772658'}, {'zona': 'PO3', 'setor': 'PRE028', 'nome': 'Andre Sacramento Pacheco', 'cargo': 'VENDEDOR', 'telefone': '24993202843'}, {'zona': 'PO3', 'setor': 'PRE029', 'nome': 'Eduardo Da Silva Melo Toledo', 'cargo': 'VENDEDOR', 'telefone': '24992098907'}, {'zona': 'PO3', 'setor': 'PRE030', 'nome': 'Leno Romeiro Soares', 'cargo': 'VENDEDOR', 'telefone': '24993207048'}, {'zona': 'PO3', 'setor': 'PRE031', 'nome': 'Joaquim Pereira Neto Junior ', 'cargo': 'VENDEDOR', 'telefone': '24993178821'}, {'zona': 'PO3', 'setor': 'PRE032', 'nome': 'Vanessa Campos Machado', 'cargo': 'VENDEDOR', 'telefone': '24993179257'}, {'zona': 'PO3', 'setor': 'PRE033', 'nome': 'Roberto Bafa Junior', 'cargo': 'VENDEDOR', 'telefone': '24993048464'}, {'zona': 'PO3', 'setor': 'PRE034', 'nome': 'Leiliane Vieira Freitas', 'cargo': 'VENDEDOR', 'telefone': '24993203398'}, {'zona': 'PO3', 'setor': 'PRE035', 'nome': 'Kerollyn Naves Pereira Goncalves', 'cargo': 'VENDEDOR', 'telefone': '24993200979'}, {'zona': 'PO4', 'setor': 'PO4', 'nome': 'BATISTA', 'cargo': 'SUPERVISOR', 'telefone': '12991735325'}, {'zona': 'PO5', 'setor': 'PO5', 'nome': 'ALEX SANDRO DA SILVA GONZALEZ DOS SANTOS ', 'cargo': 'SUPERVISOR', 'telefone': '24998448377'}, {'zona': 'PO7', 'setor': 'PO7', 'nome': 'JOÃO MARCOS ', 'cargo': 'COORDENADOR ', 'telefone': '24992031041'}, {'zona': 'PO7', 'setor': 'PRE087', 'nome': ' Johnatan Freitas De Castro', 'cargo': 'VENDEDOR', 'telefone': '24992059663'}, {'zona': 'PO7', 'setor': 'PRE093', 'nome': 'Roberto Jefferson Dos Santos', 'cargo': 'VENDEDOR', 'telefone': '12991760327'}, {'zona': 'PO7', 'setor': 'PRE094', 'nome': 'Cristiane Araujo Vitorino Da Silva', 'cargo': 'VENDEDOR', 'telefone': '24993178376'}, {'zona': 'PO7', 'setor': 'PRE095', 'nome': 'Lucas Alves', 'cargo': 'VENDEDOR', 'telefone': '24992021169'}, {'zona': 'PO7', 'setor': 'PRE096', 'nome': '', 'cargo': 'VENDEDOR', 'telefone': '24993047319'}, {'zona': 'PO7', 'setor': 'PRE097', 'nome': 'Alix Da Silva Portinho', 'cargo': 'VENDEDOR', 'telefone': '24992249572'}, {'zona': 'PO7', 'setor': 'PRE098', 'nome': 'Rogerio De Moura Jordanes', 'cargo': 'VENDEDOR', 'telefone': '24992663844'}];
+
+function render(lista){
+const grid=document.getElementById('grid');
+grid.innerHTML='';
+lista.forEach(c=>{
+grid.innerHTML += `
+<div class="card">
+<span class="badge">${c.zona}</span>
+<div class="setor">${c.setor}</div>
+<div class="nome">${c.nome||'Sem nome'}</div>
+<div class="cargo">${c.cargo}</div>
+<div class="tel">${c.telefone}</div>
+<div class="btns">
+<button class="copy" onclick="copiar('${c.telefone}')">📋 Copiar</button>
+<a class="wa" href="https://wa.me/55${c.telefone}" target="_blank">WhatsApp</a>
+</div>
+</div>`;
+})
+}
+
+function copiar(n){navigator.clipboard.writeText(n);alert('Número copiado!');}
+
+render(contatos);
+
+document.getElementById('busca').addEventListener('input',e=>{
+const t=e.target.value.toLowerCase();
+render(contatos.filter(c=>Object.values(c).join(' ').toLowerCase().includes(t)));
+});
+</script>
+</body>
+</html>
